@@ -21,7 +21,7 @@
       --bg-deep: #040510;
     }
 
-    * {
+- {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -286,7 +286,7 @@
     }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center min-h-screen px-4 pt-16 pb-12 sm:pt-20 sm:pb-16">
+<body class="disco-mode flex flex-col items-center justify-center min-h-screen px-4 pt-16 pb-12 sm:pt-20 sm:pb-16">
   <!-- Twinkling Fairy Lights Garland -->
   <div id="fairyLights" class="fairy-wire" aria-hidden="true"></div>
 
@@ -299,16 +299,15 @@
   <!-- Fireworks & Cursor Sparkle Trail Canvas -->
   <canvas id="fireworksCanvas"></canvas>
 
-  <!-- Disco Mode Toggle Button -->
-  <button
+  <!-- Disco Mode Status Badge (Permanent ON) -->
+  <div
     id="discoToggle"
-    type="button"
-    class="fixed top-10 right-4 z-40 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold glass-card border border-white/25 text-amber-300 hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
-    aria-label="Toggle Disco Mode"
+    class="fixed top-10 right-4 z-40 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold glass-card border border-white/25 text-amber-300 flex items-center gap-1.5"
+    aria-label="Disco Mode ON"
   >
-    <span id="discoIcon">✨</span>
-    <span id="discoLabel">Disco Mode: OFF</span>
-  </button>
+    <span id="discoIcon">🕺</span>
+    <span id="discoLabel">Disco Mode: ON 🔥</span>
+  </div>
 
   <!-- Main Container -->
   <main class="relative z-10 w-full max-w-5xl mx-auto">
@@ -407,7 +406,7 @@
 
   <script>
     /* ============================================================
-       1. FAIRY LIGHTS GARLAND GENERATOR
+1. FAIRY LIGHTS GARLAND GENERATOR
        ============================================================ */
     const fairyContainer = document.getElementById('fairyLights');
     const bulbClasses = ['bulb-gold', 'bulb-pink', 'bulb-cyan', 'bulb-lime'];
@@ -424,23 +423,12 @@
     window.addEventListener('resize', buildFairyLights);
 
     /* ============================================================
-       2. DISCO MODE TOGGLE
+2. DISCO MODE (PERMANENTLY ON)
        ============================================================ */
-    const discoToggle = document.getElementById('discoToggle');
-    const discoLabel = document.getElementById('discoLabel');
-    const discoIcon = document.getElementById('discoIcon');
-    let discoMode = false;
-
-    discoToggle.addEventListener('click', () => {
-      discoMode = !discoMode;
-      document.body.classList.toggle('disco-mode', discoMode);
-      discoLabel.textContent = discoMode ? 'Disco Mode: ON 🔥' : 'Disco Mode: OFF';
-      discoIcon.textContent = discoMode ? '🕺' : '✨';
-      if (discoMode) triggerSalvo(['#ffd700', '#ff2e93', '#00f5ff', '#a3ff12'], 6);
-    });
+    let discoMode = true;
 
     /* ============================================================
-       3. FRIEND PROFILES, CUSTOM INLINE SVGS & HILARIOUS ROASTS
+3. FRIEND PROFILES, CUSTOM INLINE SVGS & HILARIOUS ROASTS
        ============================================================ */
     const friends = [
       {
@@ -661,7 +649,7 @@
     ];
 
     /* ============================================================
-       4. RENDER CARDS & MODAL LOGIC
+4. RENDER CARDS & MODAL LOGIC
        ============================================================ */
     const friendsGrid = document.getElementById('friendsGrid');
     const landingView = document.getElementById('landingView');
@@ -761,7 +749,7 @@
     });
 
     /* ============================================================
-       5. HTML5 CANVAS FIREWORKS, CONFETTI & CURSOR SPARKLE TRAIL
+5. HTML5 CANVAS FIREWORKS, CONFETTI & CURSOR SPARKLE TRAIL
        ============================================================ */
     const canvas = document.getElementById('fireworksCanvas');
     const ctx = canvas.getContext('2d');
