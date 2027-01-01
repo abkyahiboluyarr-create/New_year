@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — Happy New Year! ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #ffd700;
+      --pink: #ff2e93;
+      --cyan: #00f5ff;
+      --purple: #a855f7;
+      --bg-deep: #040614;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1a0f3d 0%, #090c26 48%, #03040e 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+      position: relative;
+      transition: filter 0.3s ease;
+    }
+
+    body.disco-mode {
+      animation: discoBg 1.6s linear infinite;
+    }
+
+    @keyframes discoBg {
+      0% { filter: hue-rotate(0deg) saturate(1.25); }
+      50% { filter: hue-rotate(180deg) saturate(1.45); }
+      100% { filter: hue-rotate(360deg) saturate(1.25); }
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Fullscreen Fireworks & Sparkle Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Twinkling Fairy Lights String */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      z-index: 20;
+      pointer-events: none;
+      padding: 0 6px;
+    }
+
+    .fairy-lights::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: -2%;
+      right: -2%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+    }
+
+    .bulb {
+      position: relative;
+      width: 11px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 11px;
+      background: var(--bulb-color);
+      box-shadow: 0 0 12px var(--bulb-color), 0 0 24px var(--bulb-color);
+      animation: twinkle var(--twinkle-dur, 1.8s) ease-in-out infinite alternate;
+      animation-delay: var(--twinkle-delay, 0s);
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 5px;
+      height: 4px;
+      background: #1e293b;
+      border-radius: 2px;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.38; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* Floating Multi-Color Aurora Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--pink);
+      top: -90px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--cyan);
+      bottom: -110px;
+      right: -100px;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--gold);
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.16;
+      animation-delay: -7s;
+    }
+
+    .orb-4 {
+      width: 260px;
+      height: 260px;
+      background: var(--purple);
+      bottom: 12%;
+      left: 8%;
+      opacity: 0.2;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, -28px) scale(1.14); }
+    }
+
+    /* Huge Shimmering Neon Gradient Year */
+    .hero-year {
+      font-size: clamp(4.8rem, 20vw, 13.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      background: linear-gradient(90deg, #fff8c9 0%, #ffd700 22%, #ff2e93 52%, #00f5ff 80%, #fff8c9 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3.6s linear infinite, floatSlow 4.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.35)) drop-shadow(0 0 55px rgba(255, 46, 147, 0.3));
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.5rem, 4.8vw, 3.25rem);
+      letter-spacing: 0.22em;
+      background: linear-gradient(90deg, #e0f2fe 0%, #00f5ff 35%, #ffd700 70%, #ff77c8 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 4.5s linear infinite reverse;
+      filter: drop-shadow(0 0 18px rgba(0, 245, 255, 0.45));
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Prominent Pulsing Neon OPEN Button */
+    .open-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      border-radius: 9999px;
+      padding: 3px;
+      background: linear-gradient(90deg, #ffd700, #ff2e93, #00f5ff, #a855f7, #ffd700);
+      background-size: 300% 300%;
+      animation: borderGlow 3s linear infinite, btnPulse 2s ease-in-out infinite;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    .open-btn-wrap:hover {
+      transform: translateY(-6px) scale(1.07);
+      box-shadow: 0 0 40px rgba(255, 46, 147, 0.65), 0 0 70px rgba(0, 245, 255, 0.45);
+    }
+
+    .open-btn-wrap:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.05rem 3.2rem;
+      border-radius: 9999px;
+      background: rgba(10, 14, 38, 0.92);
+      color: #ffffff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.2rem, 2.8vw, 1.6rem);
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Sweeping Ripple Shine inside Button */
+    .open-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      animation: shineSweep 2.8s ease-in-out infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes btnPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.45), 0 0 36px rgba(255, 46, 147, 0.32);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(0, 245, 255, 0.7), 0 0 58px rgba(255, 46, 147, 0.55);
+      }
+    }
+
+    /* Smooth Entrance Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.28s; }
+    .delay-3 { animation-delay: 0.44s; }
+    .delay-4 { animation-delay: 0.6s; }
+
+    @keyframes fadeUpIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Disco Toggle Button */
+    .disco-toggle {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .disco-toggle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #ffd700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+    }
+
+    .disco-toggle.active {
+      background: linear-gradient(90deg, #ff2e93, #ffd700, #00f5ff);
+      color: #050816;
+      border-color: transparent;
+      box-shadow: 0 0 24px rgba(255, 46, 147, 0.7);
+    }
+  </style>
+</head>
+<body class="disco-mode flex items-center justify-center min-h-screen px-4 py-16">
+  <!-- Twinkling Fairy Lights -->
+  <div id="fairyLights" class="fairy-lights" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Aurora Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <!-- Fireworks & Cursor Sparkle Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Disco Mode Toggle Button (Already ON by default) -->
+  <button
+    id="discoBtn"
+    type="button"
+    class="disco-toggle active fixed top-12 right-4 sm:top-14 sm:right-6 z-30 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 cursor-pointer"
+    aria-pressed="true"
+  >
+    <span>🪩</span>
+    <span id="discoLabel">Disco ON!</span>
+  </button>
+
+  <!-- Centerpiece Content -->
+  <main class="relative z-10 flex flex-col items-center text-center max-w-4xl mx-auto">
+    <!-- Top Pill -->
+    <div class="fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md text-xs sm:text-sm font-semibold uppercase tracking-widest text-amber-300 mb-4 shadow-lg">
+      <span>✨</span>
+      <span>Special Surprise Inside</span>
+      <span>✨</span>
+    </div>
+
+    <!-- Giant 2027 -->
+    <h1 class="fade-up delay-1 font-display font-black hero-year select-none">
+      2027
+    </h1>
+
+    <!-- HAPPY NEW YEAR -->
+    <h2 class="fade-up delay-2 font-display font-extrabold uppercase hero-subtitle mt-2 mb-5 select-none">
+      Happy New Year
+    </h2>
+
+    <!-- Fun Hinglish Subtitle -->
+    <p class="fade-up delay-3 text-base sm:text-xl md:text-2xl font-medium text-cyan-100/95 max-w-xl mb-10 px-2 drop-shadow">
+      Ready ho apna roast aur wishes dekhne ke liye? 🤣🤣
+    </p>
+
+    <!-- Prominent Pulsing OPEN Button -->
+    <div class="fade-up delay-4 open-btn-wrap">
+      <!-- Yahan apna link paste karo href="" ke andar -->
+      <a
+        id="openLink"
+        href="final.html"
+        class="open-btn"
+      >
+        <span class="text-2xl sm:text-3xl animate-bounce">🎁</span>
+        <span>OPEN</span>
+      </a>
+    </div>
+
+    <!-- Subtle Hint -->
+    <p class="fade-up delay-4 mt-8 text-xs sm:text-sm text-slate-300/80">
+      Tap anywhere for fireworks &amp; sparkles! 🎆
+    </p>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. TWINKLING FAIRY LIGHTS GENERATOR
+       ============================================================ */
+    const fairyLightsEl = document.getElementById('fairyLights');
+    const bulbColors = ['#ffd700', '#ff2e93', '#00f5ff', '#a855f7', '#34d399', '#ff7b00'];
+
+    function buildFairyLights() {
+      fairyLightsEl.innerHTML = '';
+      const count = Math.max(12, Math.floor(window.innerWidth / 52));
+      for (let i = 0; i < count; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = 'bulb';
+        const color = bulbColors[i % bulbColors.length];
+        bulb.style.setProperty('--bulb-color', color);
+        bulb.style.setProperty('--twinkle-dur', (1.2 + Math.random() * 1.4).toFixed(2) + 's');
+        bulb.style.setProperty('--twinkle-delay', (Math.random() * 1.8).toFixed(2) + 's');
+        fairyLightsEl.appendChild(bulb);
+      }
+    }
+
+    buildFairyLights();
+    window.addEventListener('resize', buildFairyLights);
+
+    /* ============================================================
+       2. DISCO MODE TOGGLE (ON BY DEFAULT)
+       ============================================================ */
+    const discoBtn = document.getElementById('discoBtn');
+    const discoLabel = document.getElementById('discoLabel');
+    let isDisco = true;
+
+    discoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isDisco = !isDisco;
+      document.body.classList.toggle('disco-mode', isDisco);
+      discoBtn.classList.toggle('active', isDisco);
+      discoBtn.setAttribute('aria-pressed', String(isDisco));
+      discoLabel.textContent = isDisco ? 'Disco ON!' : 'Disco Mode';
+      if (isDisco) {
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => launchFirework(), i * 180);
+        }
+      }
+    });
+
+    /* ============================================================
+       3. HTML5 CANVAS FIREWORKS & CURSOR SPARKLE TRAIL
+       ============================================================ */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let cw = window.innerWidth;
+    let ch = window.innerHeight;
+
+    function resizeCanvas() {
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const palette = ['#ffd700', '#ff2e93', '#00f5ff', '#a855f7', '#34d399', '#ff8c00', '#ffffff'];
+    const rockets = [];
+    const particles = [];
+    const sparkles = [];
+
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    const randColor = () => palette[Math.floor(Math.random() * palette.length)];
+
+    class Rocket {
+      constructor(x, targetY) {
+        this.x = x ?? rand(cw * 0.12, cw * 0.88);
+        this.y = ch;
+        this.targetY = targetY ?? rand(ch * 0.12, ch * 0.44);
+        this.speed = rand(7.5, 11.5);
+        this.color = randColor();
+        this.trail = [];
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 7) this.trail.shift();
+        this.y -= this.speed;
+        if (this.y <= this.targetY) {
+          this.explode();
+          return false;
+        }
+        return true;
+      }
+
+      explode() {
+        const count = Math.floor(rand(36, 62));
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle(this.x, this.y, rand(0, Math.PI * 2), rand(1.4, 6.2), this.color));
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        this.trail.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, angle, speed, color) {
+        this.x = x;
+        this.y = y;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = rand(0.012, 0.024);
+        this.gravity = 0.06;
+        this.color = color;
+        this.size = rand(1.8, 3.2);
+      }
+
+      update() {
+        this.vx *= 0.985;
+        this.vy *= 0.985;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class Sparkle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.vx = rand(-1.6, 1.6);
+        this.vy = rand(-1.6, 1.6);
+        this.size = rand(1.8, 4.2);
+        this.color = randColor();
+        this.alpha = 1;
+        this.decay = rand(0.028, 0.055);
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function launchFirework(x, y) {
+      rockets.push(new Rocket(x, y));
+    }
+
+    function spawnSparkles(x, y, amount = 3) {
+      for (let i = 0; i < amount; i++) {
+        sparkles.push(new Sparkle(x + rand(-6, 6), y + rand(-6, 6)));
+      }
+    }
+
+    // Cursor & Touch Sparkle Trail
+    window.addEventListener('mousemove', (e) => spawnSparkles(e.clientX, e.clientY, 2));
+    window.addEventListener('touchmove', (e) => {
+      const touch = e.touches[0];
+      if (touch) spawnSparkles(touch.clientX, touch.clientY, 3);
+    }, { passive: true });
+
+    // Click / Tap anywhere to launch a firework
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      launchFirework(e.clientX, Math.min(e.clientY, ch * 0.65));
+      spawnSparkles(e.clientX, e.clientY, 10);
+    });
+
+    // Animation Loop
+    let lastAutoLaunch = 0;
+    function animate(timestamp) {
+      ctx.fillStyle = 'rgba(4, 6, 20, 0.24)';
+      ctx.fillRect(0, 0, cw, ch);
+
+      const interval = isDisco ? rand(550, 950) : rand(1100, 1900);
+      if (timestamp - lastAutoLaunch > interval) {
+        launchFirework();
+        lastAutoLaunch = timestamp;
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        if (!rockets[i].update()) rockets.splice(i, 1);
+        else rockets[i].draw();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        if (!particles[i].update()) particles.splice(i, 1);
+        else particles[i].draw();
+      }
+
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        if (!sparkles[i].update()) sparkles.splice(i, 1);
+        else sparkles[i].draw();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      requestAnimationFrame(animate);
+      launchFirework(cw * 0.25, ch * 0.24);
+      setTimeout(() => launchFirework(cw * 0.75, ch * 0.2), 320);
+      setTimeout(() => launchFirework(cw * 0.5, ch * 0.16), 620);
+    };
+  </script>
+</body>
+</html>
